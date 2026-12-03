@@ -11,6 +11,12 @@ jobs:
     name: sonarqube
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # SonarQube Community Build keeps one branch per project, so parallel PR analyses race: the Compute Engine
+    # fails the one that started first when another report lands before it. Analyses of a repository therefore
+    # wait in a FIFO queue; queue: max keeps the waiting ones from being cancelled.
+    concurrency:
+      group: sonarqube-${{ github.repository }}
+      queue: max
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
