@@ -58,6 +58,7 @@ TYPE_TO_CATEGORY = {
     "deps": "deps",
     "build": "build",
     "ci": "ci",
+    "style": "style",
     "chore": "chore",
     "revert": "revert",
 }
@@ -75,6 +76,7 @@ CATEGORIES = [
     ("deps", "### 📦 Dependencies"),
     ("build", "### 🏗️ Build"),
     ("ci", "### 👷 CI"),
+    ("style", "### 🎨 Styles"),
     ("chore", "### 🔧 Chores"),
     ("revert", "### ⏪ Reverts"),
     ("other", "### 🔹 Other"),
